@@ -125,7 +125,7 @@ class CEO_WordPress_Taxonomy {
 			return;
 		}
 
-		//
+		// Event Category must be enabled.
 		$object = $objects['event-category'] ?? false;
 		if ( false === $object ) {
 			return;
