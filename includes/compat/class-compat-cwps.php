@@ -259,12 +259,16 @@ class CEO_Compat_CWPS {
 		// Include Field Types.
 		include CIVICRM_WP_EVENT_ORGANISER_PATH . 'includes/compat/acf/fields/class-acf-field-civicrm-event-id.php';
 		include CIVICRM_WP_EVENT_ORGANISER_PATH . 'includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php';
+		include CIVICRM_WP_EVENT_ORGANISER_PATH . 'includes/compat/acf/fields/class-acf-field-civicrm-event-info.php';
 
 		// Init Field Types.
 		$event_id = new CEO_ACF_Custom_CiviCRM_Event_ID_Field( $this );
 		acf_register_field_type( $event_id );
+
 		$price_set = new CEO_ACF_Custom_CiviCRM_Price_Set_Quick_Field( $this );
 		acf_register_field_type( $price_set );
+
+		acf_register_field_type( 'CEO_ACF_Custom_CiviCRM_Event_Info_Field' );
 
 	}
 
