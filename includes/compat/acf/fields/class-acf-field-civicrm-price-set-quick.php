@@ -118,17 +118,15 @@ class CEO_ACF_Custom_CiviCRM_Price_Set_Quick_Field extends acf_field {
 	public $l10n = [];
 
 	/**
-	 * Sets up the Field Type.
+	 * Class constructor.
 	 *
 	 * @since 0.8.2
-	 *
-	 * @param CEO_Compat $parent The parent object reference.
 	 */
-	public function __construct( $parent ) {
+	public function __construct() {
 
 		// Store references.
-		$this->plugin = $parent->plugin;
-		$this->compat = $parent;
+		$this->plugin = civicrm_eo();
+		$this->compat = $this->plugin->compat;
 
 		// Define label.
 		$this->label = __( 'CiviCRM Event: Quick Config Price Set', 'civicrm-event-organiser' );
