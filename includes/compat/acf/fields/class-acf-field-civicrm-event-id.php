@@ -29,15 +29,6 @@ class CEO_ACF_Custom_CiviCRM_Event_ID_Field extends acf_field {
 	public $plugin;
 
 	/**
-	 * Compatibility object.
-	 *
-	 * @since 0.8.0
-	 * @access public
-	 * @var CEO_Compat
-	 */
-	public $compat;
-
-	/**
 	 * Field Type name.
 	 *
 	 * Single word, no spaces. Underscores allowed.
@@ -126,7 +117,6 @@ class CEO_ACF_Custom_CiviCRM_Event_ID_Field extends acf_field {
 
 		// Store references.
 		$this->plugin = civicrm_eo();
-		$this->compat = $this->plugin->compat;
 
 		// Define label.
 		$this->label = __( 'CiviCRM Event: Event ID (Read Only)', 'civicrm-event-organiser' );

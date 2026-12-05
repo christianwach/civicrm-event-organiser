@@ -38,6 +38,15 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 	public $compat;
 
 	/**
+	 * CiviCRM Profile Sync plugin object.
+	 *
+	 * @since 0.8.8
+	 * @access public
+	 * @var CiviCRM_WP_Profile_Sync
+	 */
+	public $cwps;
+
+	/**
 	 * Fields which must be handled separately.
 	 *
 	 * @since 0.8.2
@@ -73,6 +82,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		// Store references to objects.
 		$this->plugin = $parent->plugin;
 		$this->compat = $parent;
+		$this->cwps   = $parent->cwps;
 
 		// Init when the ACF CiviCRM object is loaded.
 		add_action( 'ceo/compat/cwps/loaded', [ $this, 'initialise' ] );
@@ -94,7 +104,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		 *
 		 * @since 0.8.2
 		 */
-		do_action( 'ceo/compat/ceo/price_set_quick/loaded' );
+		do_action( 'ceo/compat/cwps/price_set_quick/loaded' );
 
 	}
 
@@ -159,7 +169,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		}
 
 		// Get all ACF Fields for the Event.
-		$acf_fields = $this->compat->cwps->acf->acf->field->fields_get_for_post( $event_id );
+		$acf_fields = $this->cwps->acf->acf->field->fields_get_for_post( $event_id );
 
 		// Bail if there are no "Quick Config Price Set" Record Fields.
 		if ( empty( $acf_fields['price_set_quick'] ) ) {
@@ -194,7 +204,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 			}
 
 			// Now update Field.
-			$this->compat->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
+			$this->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
 
 		}
 
@@ -233,7 +243,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		$event_id = $this->plugin->mapping->get_eo_event_id_by_civi_event_id( $civicrm_event_id );
 
 		// Get all ACF Fields for the Event.
-		$acf_fields = $this->compat->cwps->acf->acf->field->fields_get_for_post( $event_id );
+		$acf_fields = $this->cwps->acf->acf->field->fields_get_for_post( $event_id );
 
 		// Bail if there are no "Quick Config Price Set" Record Fields.
 		if ( empty( $acf_fields['price_set_quick'] ) ) {
@@ -261,7 +271,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 			}
 
 			// Now update Field.
-			$this->compat->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
+			$this->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
 
 		}
 
@@ -314,7 +324,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		$event_id = $this->plugin->mapping->get_eo_event_id_by_civi_event_id( $civicrm_event_id );
 
 		// Get all ACF Fields for the Event.
-		$acf_fields = $this->compat->cwps->acf->acf->field->fields_get_for_post( $event_id );
+		$acf_fields = $this->cwps->acf->acf->field->fields_get_for_post( $event_id );
 
 		// Bail if there are no "Quick Config Price Set" Record Fields.
 		if ( empty( $acf_fields['price_set_quick'] ) ) {
@@ -364,7 +374,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		$event_id = (int) $args['event_id'];
 
 		// Get all ACF Fields for the Event.
-		$acf_fields = $this->compat->cwps->acf->acf->field->fields_get_for_post( $event_id );
+		$acf_fields = $this->cwps->acf->acf->field->fields_get_for_post( $event_id );
 
 		// Bail if there are no "Quick Config Price Set" Record Fields.
 		if ( empty( $acf_fields['price_set_quick'] ) ) {
@@ -399,7 +409,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 			}
 
 			// Now update Field.
-			$this->compat->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
+			$this->cwps->acf->acf->field->value_update( $selector, $value, $event_id );
 
 		}
 
@@ -1553,7 +1563,7 @@ class CEO_Compat_CWPS_Price_Set_Quick {
 		}
 
 		// Now update Field.
-		$this->compat->cwps->acf->acf->field->value_update( $params['selector'], $existing, $args['post_id'] );
+		$this->cwps->acf->acf->field->value_update( $params['selector'], $existing, $args['post_id'] );
 
 	}
 

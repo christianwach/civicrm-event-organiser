@@ -29,15 +29,6 @@ class CEO_Compat_CWPS_Financial {
 	public $plugin;
 
 	/**
-	 * CiviCRM Profile Sync compatibility object.
-	 *
-	 * @since 0.8.2
-	 * @access public
-	 * @var CEO_Compat_CWPS
-	 */
-	public $cwps;
-
-	/**
 	 * Constructor.
 	 *
 	 * @since 0.8.2
@@ -48,7 +39,6 @@ class CEO_Compat_CWPS_Financial {
 
 		// Store references to objects.
 		$this->plugin = $parent->plugin;
-		$this->cwps   = $parent;
 
 		// Init when the CiviCRM object is loaded.
 		add_action( 'ceo/compat/cwps/loaded', [ $this, 'initialise' ] );

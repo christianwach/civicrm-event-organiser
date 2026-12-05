@@ -29,13 +29,22 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 	public $plugin;
 
 	/**
-	 * Compatibility object.
+	 * CiviCRM Profile Sync compatibility object.
 	 *
-	 * @since 0.8.0
+	 * @since 0.8.8
 	 * @access public
-	 * @var CEO_Compat
+	 * @var CEO_Compat_CWPS
 	 */
 	public $compat;
+
+	/**
+	 * CiviCRM Profile Sync plugin object.
+	 *
+	 * @since 0.8.8
+	 * @access public
+	 * @var CiviCRM_WP_Profile_Sync
+	 */
+	public $cwps;
 
 	/**
 	 * Field Type name.
@@ -143,7 +152,8 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 
 		// Store references.
 		$this->plugin = civicrm_eo();
-		$this->compat = $this->plugin->compat;
+		$this->compat = $this->plugin->compat->cwps;
+		$this->cwps   = $this->compat->cwps;
 
 		// Define label.
 		$this->label = __( 'CiviCRM Event: Event Info (Read Only)', 'civicrm-event-organiser' );
@@ -159,7 +169,7 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 		parent::__construct();
 
 		// Trigger CiviCRM Profile Sync to add the "CiviCRM Field" setting.
-		add_action( "acf/render_field_settings/type={$this->name}", [ $this->compat->cwps->cwps->acf->acf->field, 'field_setting_add' ], 1 );
+		add_action( "acf/render_field_settings/type={$this->name}", [ $this->cwps->acf->acf->field, 'field_setting_add' ], 1 );
 
 		// Listen for queries from our Entity classes.
 		add_filter( 'cwps/acf/query_settings/custom_fields_filter', [ $this, 'field_settings_filter' ], 10, 3 );
@@ -309,7 +319,7 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 		}
 
 		// Get the ID of the "Concelled" CiviCRM Custom Field.
-		$custom_field_prefix = $this->compat->cwps->cwps->acf->civicrm->custom_field_prefix();
+		$custom_field_prefix = $this->cwps->acf->civicrm->custom_field_prefix();
 		$cancelled_field_id = (int) str_replace( $custom_field_prefix, '', $field[ $this->name_cancelled ] );
 
 		// Build args to retrieve Custom Field values from the Event.
@@ -336,7 +346,7 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			foreach ( $civi_events as $civi_event ) {
 
 				// Retrieve Custom Field values from the Event.
-				$values = $this->compat->cwps->cwps->acf->civicrm->custom_field->values_get_by_event_id( $civi_event['id'], $custom_field_ids );
+				$values = $this->cwps->acf->civicrm->custom_field->values_get_by_event_id( $civi_event['id'], $custom_field_ids );
 
 				// Get DateTime object.
 				$start = new DateTime( $civi_event['start_date'], eo_get_blog_timezone() );
@@ -384,7 +394,7 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 
 			// Retrieve Custom Field values from the Event.
 			$event_id = array_pop( $civi_event_ids );
-			$values   = $this->compat->cwps->cwps->acf->civicrm->custom_field->values_get_by_event_id( $event_id, $custom_field_ids );
+			$values   = $this->cwps->acf->civicrm->custom_field->values_get_by_event_id( $event_id, $custom_field_ids );
 
 			// Build text.
 			$value = __( 'Open', 'civicrm-event-organiser' );

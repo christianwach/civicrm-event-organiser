@@ -33,7 +33,7 @@ class CEO_ACF_Custom_CiviCRM_Price_Set_Quick_Field extends acf_field {
 	 *
 	 * @since 0.8.0
 	 * @access public
-	 * @var CEO_Compat
+	 * @var CEO_Compat_CWPS
 	 */
 	public $compat;
 
@@ -126,7 +126,7 @@ class CEO_ACF_Custom_CiviCRM_Price_Set_Quick_Field extends acf_field {
 
 		// Store references.
 		$this->plugin = civicrm_eo();
-		$this->compat = $this->plugin->compat;
+		$this->compat = $this->plugin->compat->cwps;
 
 		// Define label.
 		$this->label = __( 'CiviCRM Event: Quick Config Price Set', 'civicrm-event-organiser' );
