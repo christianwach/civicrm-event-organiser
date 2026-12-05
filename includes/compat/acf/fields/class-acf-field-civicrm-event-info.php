@@ -245,11 +245,11 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			return $filtered_fields;
 		}
 
-		// Filter Fields to include only compatible data types.
-		$data_types = [
-			'String',
-			'Int',
-		];
+		/*
+		 * Filter Fields to include only compatible data types.
+		 * Adding other data types is possible, but for now we display the value.
+		 */
+		$data_types = [ 'String' ];
 
 		// Filter Fields to include only "Select" HTML types.
 		$select_types = [ 'Select' ];
