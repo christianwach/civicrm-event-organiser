@@ -29,9 +29,28 @@ To allow CiviCRM event fees to be setup within a WordPress event, see [setting u
 
 #### CiviCRM Event ID Field
 
-*CiviCRM Event Organiser* supplies a custom ACF Field called "CiviCRM Event ID" which can be used for Event Organiser Events that have a one-to-one correspondence with CiviCRM Events. The field *will not work* as expected for synced recurring Events.
+*CiviCRM Event Organiser* supplies a custom ACF Field called "CiviCRM Event: Event ID (Read Only)" which can be used for Event Organiser Events that have a one-to-one correspondence with CiviCRM Events. The field *will not work* as expected for synced recurring Events.
 
 This ACF Field is useful if, for example, you want to embed an ACF Extended form in an Event Organiser Event template - because the form can access the ID of the synced CiviCRM Event and target it for various operations. Use the syntax `{get_field:your_civicrm_event_id_field}` to access the CiviCRM Event ID.
+
+#### CiviCRM Event Fees Field
+
+*CiviCRM Event Organiser* supplies a custom ACF Field called "CiviCRM Event: Quick Config Price Set" which can be used for Event Organiser Events that have a one-to-one correspondence with CiviCRM Events. The field *will not work* as expected for synced recurring Events.
+
+This ACF Field can be used to create a Quick Config Price Set for the CiviCRM Event directly from the Event Organiser Event edit screen.
+
+#### CiviCRM Event Info Field
+
+*CiviCRM Event Organiser* supplies a "CiviCRM Event: Event Info (Read Only)" ACF Field in either the "CiviCRM Event Organiser Sync" or "CiviCRM Event Organiser Sync only" category. It must only be used in a Field Group attached to an Event Organiser Event.
+
+To configure it, there should be a:
+
+* "Cancelled" Custom Field attached to CiviCRM Events, preferably one of type "Toggle Button".
+* "Status" Custom Field attached to CiviCRM Events of type "Select", where the value is the text to display, e.g. "Open", "Full", "Waitlisted".
+
+Link the ACF Field to the "Cancelled" and "Status" Custom Fields in the ACF Field's settings.
+
+To display the content of the ACF Field, you must use the ACF Field's `key` and not its `name` - e.g. `get_field( 'field_6b12bdeac8d7b' )` - because the ACF Field does not store a value in the database and therefore ACF does not store the `_field_name => field_key` correspondence alongside it. On the plus side, this saves a database lookup.
 
 ### Apple Calendar compatibility
 
