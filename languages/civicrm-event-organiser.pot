@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CiviCRM Event Organiser 0.8.7a\n"
+"Project-Id-Version: CiviCRM Event Organiser 0.8.8a\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/civicrm-event-organiser\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-07T18:50:47+00:00\n"
+"POT-Creation-Date: 2026-12-05T15:14:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: civicrm-event-organiser\n"
@@ -369,8 +369,11 @@ msgid "Email includes date(s), location and contact information. If this is a pa
 msgstr ""
 
 #: assets/templates/wordpress/metaboxes/metabox-event-sync.php:146
-#: assets/templates/wordpress/metaboxes/metabox-event-sync.php:153
 msgid "From Name"
+msgstr ""
+
+#: assets/templates/wordpress/metaboxes/metabox-event-sync.php:153
+msgid "From Email"
 msgstr ""
 
 #: assets/templates/wordpress/metaboxes/metabox-event-sync.php:160
@@ -631,152 +634,200 @@ msgstr ""
 msgid "Could not update CiviCRM Address."
 msgstr ""
 
-#: includes/civicrm/class-civicrm-registration.php:1085
+#: includes/civicrm/class-civicrm-registration.php:1082
 msgid "Confirm Your Registration Information"
 msgstr ""
 
-#: includes/civicrm/class-civicrm-registration.php:1130
+#: includes/civicrm/class-civicrm-registration.php:1127
 msgid "Thank You for Registering"
 msgstr ""
 
-#: includes/compat/acf/classes/class-compat-cwps-financial.php:355
+#: includes/compat/acf/classes/class-compat-cwps-financial.php:345
 msgid "Select a Price Field"
 msgstr ""
 
 #. translators: 1: Price Set title, 2: Price Field label
-#: includes/compat/acf/classes/class-compat-cwps-financial.php:362
+#: includes/compat/acf/classes/class-compat-cwps-financial.php:352
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/compat/acf/classes/class-compat-cwps-price-set-quick.php:325
+#: includes/compat/acf/classes/class-compat-cwps-price-set-quick.php:335
 msgid "Please Note: This Event is part of a series in WordPress which has a \"Quick Config Price Set\" ACF Field attached to it. You can edit the Regular Fees below but they will not be synced to the ACF Field. Subsequent updates to the ACF Field on the Event in WordPress will not be synced here either."
 msgstr ""
 
-#: includes/compat/acf/classes/class-compat-cwps-price-set-quick.php:1078
+#: includes/compat/acf/classes/class-compat-cwps-price-set-quick.php:1098
 msgid "Event Fee(s)"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:134
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:122
 msgid "CiviCRM Event: Event ID (Read Only)"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:138
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:138
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:126
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:171
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:136
 msgid "CiviCRM Event Organiser Sync only"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:140
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:140
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-id.php:128
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:173
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:138
 msgid "CiviCRM Event Organiser Sync"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:134
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:167
+msgid "CiviCRM Event: Event Info (Read Only)"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:295
+msgid "CiviCRM Event Cancelled Field"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:296
+msgid "Choose the \"Yes/No\" Custom Field on the CiviCRM Event that determines the \"Cancelled\" status."
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:329
+msgid "CiviCRM Event Status Field"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:330
+msgid "Choose the \"Select\" Custom Field on the CiviCRM Event that determines the Event status."
+msgstr ""
+
+#. translators: %s: The datetime string for the Event.
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:457
+#, php-format
+msgid "%s Open"
+msgstr ""
+
+#. translators: 1: The datetime string for the Event, 2: The Event status.
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:466
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#. translators: %s: The datetime string for the Event.
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:477
+#, php-format
+msgid "%s Cancelled"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:502
+msgid "Open"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-event-info.php:513
+msgid "Cancelled"
+msgstr ""
+
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:132
 msgid "CiviCRM Event: Quick Config Price Set"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:169
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:167
 msgid "CiviCRM Currency"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:172
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:170
 msgid "Choose the Currency for this Price Set."
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:189
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:187
 msgid "CiviCRM Financial Type"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:192
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:190
 msgid "Choose the Financial Type for this Price Set."
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:209
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:207
 msgid "CiviCRM Payment Processor"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:212
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:210
 msgid "Choose the CiviCRM Payment Processor for transactions."
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:229
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:227
 msgid "CiviCRM Pay Later"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:232
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:230
 msgid "Do you want to enable offline payments, e.g. mail in a check, call in a credit card?"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:243
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:241
 msgid "CiviCRM Pay Later Label"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:249
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:247
 msgid "I will send payment by check"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:267
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:265
 msgid "CiviCRM Pay Later Instructions"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:293
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:291
 msgid "CiviCRM Pay Later Billing Address required"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:296
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:294
 msgid "Enable this to require those who select the Pay Later option to provide a Billing Name and Address."
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:499
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:497
 msgid "Please make sure all rows have a Fee Label "
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:516
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:514
 msgid "Please make sure all rows have an Amount"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:623
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:621
 msgid "Add Fee Level"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:647
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:645
 msgid "Fee Label"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:670
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:668
 msgid "Amount"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:693
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:691
 msgid "Is Default"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:706
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:704
 msgid "Default"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:721
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:719
 msgid "CiviCRM ID"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:762
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:760
 msgid "CiviCRM Price Field Value ID"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:765
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:763
 msgid "Show the Price Field Value ID for debugging."
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:767
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:765
 msgid "Show"
 msgstr ""
 
-#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:768
+#: includes/compat/acf/fields/class-acf-field-civicrm-price-set-quick.php:766
 msgid "Hide"
 msgstr ""
 
 #: includes/compat/class-compat-cai.php:280
-#: includes/compat/class-compat-cwps.php:581
+#: includes/compat/class-compat-cwps.php:592
 msgid "A numeric ID must be present to update an Event."
 msgstr ""
 
@@ -788,31 +839,31 @@ msgstr ""
 msgid "Set Redirect Location"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:714
+#: includes/compat/class-compat-cwps.php:725
 msgid "Event Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:738
+#: includes/compat/class-compat-cwps.php:749
 msgid "Event Registration Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:746
+#: includes/compat/class-compat-cwps.php:757
 msgid "Event Registration Screen Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:754
+#: includes/compat/class-compat-cwps.php:765
 msgid "Event Registration Confirmation Screen Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:762
+#: includes/compat/class-compat-cwps.php:773
 msgid "Event Registration Thank You Screen Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:770
+#: includes/compat/class-compat-cwps.php:781
 msgid "Event Registration Confirmation Email Fields"
 msgstr ""
 
-#: includes/compat/class-compat-cwps.php:1002
+#: includes/compat/class-compat-cwps.php:1013
 msgid "Event"
 msgstr ""
 
@@ -868,59 +919,59 @@ msgid "Edit Event in WordPress"
 msgstr ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:680
+#: includes/wordpress/class-wordpress-shortcodes.php:813
 #, php-format
 msgid "This event on %s is currently full. However you can register now and get added to a waiting list. You will be notified if spaces become available."
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:685
+#: includes/wordpress/class-wordpress-shortcodes.php:818
 msgid "This event is currently full. However you can register now and get added to a waiting list. You will be notified if spaces become available."
 msgstr ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:700
+#: includes/wordpress/class-wordpress-shortcodes.php:833
 #, php-format
 msgid "The event on %s is currently full."
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:704
+#: includes/wordpress/class-wordpress-shortcodes.php:837
 msgid "This event is currently full."
 msgstr ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:744
+#: includes/wordpress/class-wordpress-shortcodes.php:877
 #, php-format
 msgid "You are already registered for %s."
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:749
+#: includes/wordpress/class-wordpress-shortcodes.php:882
 msgid "You are already registered for this event."
 msgstr ""
 
 #. translators: 1: The formatted Event Occurrence, 2: The date, 3: The time.
-#: includes/wordpress/class-wordpress-shortcodes.php:806
+#: includes/wordpress/class-wordpress-shortcodes.php:939
 #, php-format
 msgid "Online registration for %1$s will open on %2$s at %3$s."
 msgstr ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:815
+#: includes/wordpress/class-wordpress-shortcodes.php:948
 #, php-format
 msgid "Online registration has closed for %s."
 msgstr ""
 
 #. translators: 1: The date, 2: The time.
-#: includes/wordpress/class-wordpress-shortcodes.php:829
+#: includes/wordpress/class-wordpress-shortcodes.php:962
 #, php-format
 msgid "Online registration will open on %1$s at %2$s."
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:835
+#: includes/wordpress/class-wordpress-shortcodes.php:968
 msgid "Online registration has closed."
 msgstr ""
 
 #. translators: 1: The number of remaining places, 2: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:877
+#: includes/wordpress/class-wordpress-shortcodes.php:1010
 #, php-format
 msgid "%1$d place remaining for %2$s."
 msgid_plural "%1$d places remaining for %2$s."
@@ -928,7 +979,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: The number of remaining places.
-#: includes/wordpress/class-wordpress-shortcodes.php:885
+#: includes/wordpress/class-wordpress-shortcodes.php:1018
 #, php-format
 msgid "%d place remaining"
 msgid_plural "%d places remaining"
@@ -936,26 +987,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:940
+#: includes/wordpress/class-wordpress-shortcodes.php:1073
 #, php-format
 msgid "Join the waitlist for %s"
 msgstr ""
 
 #. translators: %s: The formatted Event Occurrence.
-#: includes/wordpress/class-wordpress-shortcodes.php:946
+#: includes/wordpress/class-wordpress-shortcodes.php:1079
 #, php-format
 msgid "Register for %s"
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:958
+#: includes/wordpress/class-wordpress-shortcodes.php:1091
 msgid "Waitlist"
 msgstr ""
 
-#: includes/wordpress/class-wordpress-shortcodes.php:963
+#: includes/wordpress/class-wordpress-shortcodes.php:1096
 msgid "Register"
 msgstr ""
 
-#: includes/wordpress/class-wordpress-taxonomy.php:725
+#: includes/wordpress/class-wordpress-taxonomy.php:762
 msgid "Empty Term"
 msgstr ""
 
@@ -994,11 +1045,11 @@ msgstr ""
 msgid "Untitled CiviCRM Event"
 msgstr ""
 
-#: includes/wordpress/eo/class-wordpress-eo.php:872
+#: includes/wordpress/eo/class-wordpress-eo.php:870
 msgid "CiviCRM Event Settings"
 msgstr ""
 
-#: includes/wordpress/eo/class-wordpress-eo.php:882
+#: includes/wordpress/eo/class-wordpress-eo.php:880
 msgid "Edit in CiviCRM"
 msgstr ""
 
