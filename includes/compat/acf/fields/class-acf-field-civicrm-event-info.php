@@ -144,6 +144,14 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 	public $name_cancelled = 'field_event_cancelled';
 
 	/**
+	 * Event "Status" Field name.
+	 *
+	 * @since 1.0.0
+	 * @var string
+	 */
+	public $name_status = 'field_event_status';
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 0.8.8
@@ -168,44 +176,15 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 		// Call parent.
 		parent::__construct();
 
-		// Trigger CiviCRM Profile Sync to add the "CiviCRM Field" setting.
+		// Trigger CiviCRM Profile Sync to add the "CiviCRM Field" setting twice.
+		add_action( "acf/render_field_settings/type={$this->name}", [ $this->cwps->acf->acf->field, 'field_setting_add' ], 0 );
 		add_action( "acf/render_field_settings/type={$this->name}", [ $this->cwps->acf->acf->field, 'field_setting_add' ], 1 );
 
 		// Listen for queries from our Entity classes.
-		add_filter( 'cwps/acf/query_settings/custom_fields_filter', [ $this, 'field_settings_filter' ], 10, 3 );
+		add_filter( 'cwps/acf/query_settings/custom_fields_filter', [ $this, 'field_settings_filter_cancelled' ], 10, 3 );
 
 		// Filter the "CiviCRM Field" setting before rendering.
-		add_filter( 'cwps/acf/field/generic_field_setting', [ $this, 'field_settings_customise' ], 10, 3 );
-
-	}
-
-	/**
-	 * Filters the generic Setting Field.
-	 *
-	 * @since 0.8.8
-	 *
-	 * @param array $setting_field The generic Setting Field array.
-	 * @param array $field The ACF Field data array.
-	 * @param array $field_group The ACF Field Group data array.
-	 * @return array $setting_field The modified Setting Field array.
-	 */
-	public function field_settings_customise( $setting_field, $field, $field_group ) {
-
-		// Bail early if not our Field Type.
-		if ( $this->name !== $field['type'] ) {
-			return $setting_field;
-		}
-
-		// We only want the value locally.
-		$setting_field['key']  = $this->name_cancelled;
-		$setting_field['name'] = $this->name_cancelled;
-
-		// Modify visible text.
-		$setting_field['label']        = __( 'CiviCRM Event Cancelled Field', 'civicrm-event-organiser' );
-		$setting_field['instructions'] = __( 'Choose the "Yes/No" Custom Field on the CiviCRM Event that determines the "Cancelled" status.', 'civicrm-event-organiser' );
-
-		// --<
-		return $setting_field;
+		add_filter( 'cwps/acf/field/generic_field_setting', [ $this, 'field_settings_customise_cancelled' ], 10, 3 );
 
 	}
 
@@ -219,7 +198,7 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 	 * @param array $field The ACF Field data array.
 	 * @return array $filtered_fields The modified array of filtered Custom Fields.
 	 */
-	public function field_settings_filter( $filtered_fields, $custom_fields, $field ) {
+	public function field_settings_filter_cancelled( $filtered_fields, $custom_fields, $field ) {
 
 		// Bail early if not our Field Type.
 		if ( $this->name !== $field['type'] ) {
@@ -240,8 +219,118 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			}
 		}
 
+		// Remove this filter from the next run.
+		remove_filter( 'cwps/acf/query_settings/custom_fields_filter', [ $this, 'field_settings_filter_cancelled' ], 10 );
+		add_filter( 'cwps/acf/query_settings/custom_fields_filter', [ $this, 'field_settings_filter_status' ], 9, 3 );
+
 		// --<
 		return $filtered_fields;
+
+	}
+
+	/**
+	 * Filters the Custom Fields for the Setting of a "Select" Field.
+	 *
+	 * @since 0.8.8
+	 *
+	 * @param array $filtered_fields The existing array of filtered Custom Fields.
+	 * @param array $custom_fields The array of Custom Fields.
+	 * @param array $field The ACF Field data array.
+	 * @return array $filtered_fields The modified array of filtered Custom Fields.
+	 */
+	public function field_settings_filter_status( $filtered_fields, $custom_fields, $field ) {
+
+		// Bail early if not our Field Type.
+		if ( $this->name !== $field['type'] ) {
+			return $filtered_fields;
+		}
+
+		// Filter Fields to include only compatible data types.
+		$data_types = [
+			'String',
+			'Int',
+		];
+
+		// Filter Fields to include only "Select" HTML types.
+		$select_types = [ 'Select' ];
+
+		// Filter Fields to include only those which are compatible.
+		foreach ( $custom_fields as $custom_group_name => $custom_group ) {
+			foreach ( $custom_group as $custom_field ) {
+				if ( ! empty( $custom_field['data_type'] ) && in_array( $custom_field['data_type'], $data_types, true ) ) {
+					if ( ! empty( $custom_field['html_type'] ) && in_array( $custom_field['html_type'], $select_types, true ) ) {
+						$filtered_fields[ $custom_group_name ][] = $custom_field;
+					}
+				}
+			}
+		}
+
+		// --<
+		return $filtered_fields;
+
+	}
+
+	/**
+	 * Filters the generic Setting Field.
+	 *
+	 * @since 0.8.8
+	 *
+	 * @param array $setting_field The generic Setting Field array.
+	 * @param array $field The ACF Field data array.
+	 * @param array $field_group The ACF Field Group data array.
+	 * @return array $setting_field The modified Setting Field array.
+	 */
+	public function field_settings_customise_cancelled( $setting_field, $field, $field_group ) {
+
+		// Bail early if not our Field Type.
+		if ( $this->name !== $field['type'] ) {
+			return $setting_field;
+		}
+
+		// We only want the value locally.
+		$setting_field['key']  = $this->name_cancelled;
+		$setting_field['name'] = $this->name_cancelled;
+
+		// Modify visible text.
+		$setting_field['label']        = __( 'CiviCRM Event Cancelled Field', 'civicrm-event-organiser' );
+		$setting_field['instructions'] = __( 'Choose the "Yes/No" Custom Field on the CiviCRM Event that determines the "Cancelled" status.', 'civicrm-event-organiser' );
+
+		// Remove this filter from the next run.
+		remove_filter( 'cwps/acf/field/generic_field_setting', [ $this, 'field_settings_customise_cancelled' ], 10, 3 );
+		add_filter( 'cwps/acf/field/generic_field_setting', [ $this, 'field_settings_customise_status' ], 9, 3 );
+
+		// --<
+		return $setting_field;
+
+	}
+
+	/**
+	 * Filters the generic Setting Field.
+	 *
+	 * @since 0.8.8
+	 *
+	 * @param array $setting_field The generic Setting Field array.
+	 * @param array $field The ACF Field data array.
+	 * @param array $field_group The ACF Field Group data array.
+	 * @return array $setting_field The modified Setting Field array.
+	 */
+	public function field_settings_customise_status( $setting_field, $field, $field_group ) {
+
+		// Bail early if not our Field Type.
+		if ( $this->name !== $field['type'] ) {
+			return $setting_field;
+		}
+
+		// We only want the value locally.
+		$setting_field['key']  = $this->name_status;
+		$setting_field['name'] = $this->name_status;
+
+		// Modify visible text.
+		$setting_field['label']        = __( 'CiviCRM Event Status Field', 'civicrm-event-organiser' );
+		$setting_field['instructions'] = __( 'Choose the "Select" Custom Field on the CiviCRM Event that determines the Event status.', 'civicrm-event-organiser' );
+
+		// --<
+		return $setting_field;
 
 	}
 
@@ -318,13 +407,15 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			return $value;
 		}
 
-		// Get the ID of the "Concelled" CiviCRM Custom Field.
+		// Get the ID of the "Concelled" and "Status" CiviCRM Custom Fields.
 		$custom_field_prefix = $this->cwps->acf->civicrm->custom_field_prefix();
-		$cancelled_field_id = (int) str_replace( $custom_field_prefix, '', $field[ $this->name_cancelled ] );
+		$cancelled_field_id  = (int) str_replace( $custom_field_prefix, '', $field[ $this->name_cancelled ] );
+		$status_field_id     = (int) str_replace( $custom_field_prefix, '', $field[ $this->name_status ] );
 
 		// Build args to retrieve Custom Field values from the Event.
 		$custom_field_ids = [
 			$cancelled_field_id,
+			$status_field_id,
 		];
 
 		// Get CiviCRM Event IDs.
@@ -367,6 +458,17 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 					$datetime_string
 				);
 
+				// Build "Status" text.
+				$status_value = $values[ $status_field_id ] ?? '';
+				if ( ! empty( $status_value ) ) {
+					$text = sprintf(
+						/* translators: 1: The datetime string for the Event, 2: The Event status. */
+						esc_html__( '%1$s %2$s', 'civicrm-event-organiser' ),
+						$datetime_string,
+						$status_value
+					);
+				}
+
 				// Maybe override if cancelled.
 				$cancelled_value = $values[ $cancelled_field_id ] ?? 0;
 				if ( ! empty( $cancelled_value ) ) {
@@ -396,8 +498,16 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			$event_id = array_pop( $civi_event_ids );
 			$values   = $this->cwps->acf->civicrm->custom_field->values_get_by_event_id( $event_id, $custom_field_ids );
 
-			// Build text.
+			// Default to "Open".
 			$value = __( 'Open', 'civicrm-event-organiser' );
+
+			// Build "Status" text.
+			$status_value = $values[ $status_field_id ] ?? '';
+			if ( ! empty( $status_value ) ) {
+				$value = $status_value;
+			}
+
+			// Build "Cancelled" text.
 			$cancelled_value = $values[ $cancelled_field_id ] ?? 0;
 			if ( ! empty( $cancelled_value ) ) {
 				$value = __( 'Cancelled', 'civicrm-event-organiser' );
