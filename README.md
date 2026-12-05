@@ -35,7 +35,7 @@ This ACF Field is useful if, for example, you want to embed an ACF Extended form
 
 #### CiviCRM Event Fees Field
 
-*CiviCRM Event Organiser* supplies a custom ACF Field called "CiviCRM Event: Quick Config Price Set" which can be used for Event Organiser Events that have a one-to-one correspondence with CiviCRM Events. The field *will not work* as expected for synced recurring Events.
+*CiviCRM Event Organiser* supplies a custom ACF Field called "CiviCRM Event: Quick Config Price Set" which can be used for Event Organiser Events that have a one-to-one correspondence with CiviCRM Events. The field *will not work* as expected for synced recurring Events. Requires ACF Pro.
 
 This ACF Field can be used to create a Quick Config Price Set for the CiviCRM Event directly from the Event Organiser Event edit screen.
 
