@@ -4,15 +4,15 @@
  *
  * Plugin Name:       CiviCRM Event Organiser
  * Description:       Keeps Event Organiser plugin Events in sync with CiviCRM Events.
- * Version:           0.8.9a
  * Plugin URI:        https://github.com/christianwach/civicrm-event-organiser
  * GitHub Plugin URI: https://github.com/christianwach/civicrm-event-organiser
+ * Version:           0.8.9a
  * Author:            Christian Wach
  * Author URI:        https://haystack.co.uk
- * Requires at least: 4.9
- * Requires PHP:      7.4
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+ * Requires at least: 4.9
+ * Requires PHP:      7.4
  * Text Domain:       civicrm-event-organiser
  * Domain Path:       /languages
  *
