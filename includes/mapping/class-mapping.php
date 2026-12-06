@@ -175,7 +175,7 @@ class CEO_Mapping {
 	 *
 	 * @param bool $civi_event_id The empty query for the CiviCRM Event ID.
 	 * @param int  $eo_event_id The ID of an Event Organiser Event.
-	 * @param int  $eo_occurrence_id The ID of an Event Organiser Occurrence.
+	 * @param int  $occurrence_id The ID of an Event Organiser Occurrence.
 	 * @return int|bool $civi_event_id The CiviCRM Event ID, or false otherwise.
 	 */
 	public function query_civi_event_id( $civi_event_id, $eo_event_id, $occurrence_id ) {
