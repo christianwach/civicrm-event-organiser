@@ -52,6 +52,18 @@ if ( ! defined( 'CIVICRM_WP_EVENT_ORGANISER_PATH' ) ) {
 	define( 'CIVICRM_WP_EVENT_ORGANISER_PATH', plugin_dir_path( CIVICRM_WP_EVENT_ORGANISER_FILE ) );
 }
 
+/*
+ * Set production debug flag.
+ *
+ * Setting this to true will write to the log even when WP_DEBUG is off, for example in
+ * production environments. This setting is ignored when WP_DEBUG is on.
+ *
+ * Set this and WP_DEBUG to "true" for Wellow Brook development.
+ */
+if ( ! defined( 'CIVICRM_WP_EVENT_ORGANISER_DEBUG' ) ) {
+	define( 'CIVICRM_WP_EVENT_ORGANISER_DEBUG', false );
+}
+
 /**
  * Plugin Class.
  *
@@ -509,8 +521,9 @@ class CiviCRM_Event_Organiser {
 	 */
 	public function log_error( $data = [] ) {
 
-		// Skip if not debugging.
-		if ( ! defined( 'WP_DEBUG' ) || false === WP_DEBUG ) {
+		// Skip if not debugging in production, but allow if WP_DEBUG is on.
+		$wp_debugging = defined( 'WP_DEBUG' ) && WP_DEBUG;
+		if ( CIVICRM_WP_EVENT_ORGANISER_DEBUG === false && ! $wp_debugging ) {
 			return;
 		}
 
