@@ -101,12 +101,85 @@ class CEO_Mapping {
 	}
 
 	/**
-	 * Register hooks on plugin init.
+	 * Registers hook callbacks.
 	 *
 	 * @since 0.7
 	 */
-	public function register_hooks() {
+	private function register_hooks() {
 
+		/*
+		 * Listen for external mapping queries.
+		 *
+		 * These provide a safe way to query for Event correspondences from other plugins
+		 * or themes. If this plugin isn't active, then the query filter will return
+		 * boolean `false` since there is no registered callback.
+		 *
+		 * To use these queries, write code such as:
+		 *
+		 * `$eo_event_id = apply_filters( 'ceo/mapping/eo_event_id/get', false, $civi_event_id );`
+		 *
+		 * @since 0.8.9
+		 */
+		add_filter( 'ceo/mapping/eo_event_id/get', [ $this, 'query_eo_event_id' ], 10, 2 );
+		add_filter( 'ceo/mapping/eo_occurrence_id/get', [ $this, 'query_eo_occurrence_id' ], 10, 2 );
+		add_filter( 'ceo/mapping/civi_event_ids/get', [ $this, 'query_civi_event_ids' ], 10, 2 );
+		add_filter( 'ceo/mapping/civi_event_id/get', [ $this, 'query_civi_event_id' ], 10, 3 );
+
+	}
+
+	// -----------------------------------------------------------------------------------
+
+	/**
+	 * Callback for the Event Organiser Event ID query filter.
+	 *
+	 * @since 0.8.9
+	 *
+	 * @param bool $eo_event_id The empty query for an Event Organiser Event ID.
+	 * @param int  $civi_event_id The ID of the CiviCRM Event.
+	 * @return int|bool $eo_event_id The ID of the Event Organiser Event, or false on failure.
+	 */
+	public function query_eo_event_id( $eo_event_id, $civi_event_id ) {
+		return $this->get_eo_event_id_by_civi_event_id( $civi_event_id );
+	}
+
+	/**
+	 * Callback for the Event Organiser Occurrence ID query filter.
+	 *
+	 * @since 0.8.9
+	 *
+	 * @param bool $eo_occurrence_id The empty query for an Event Organiser Occurrence ID.
+	 * @param int  $civi_event_id The ID of the CiviCRM Event.
+	 * @return int|bool $eo_occurrence_id The ID of the Event Organiser Occurrence, or false on failure.
+	 */
+	public function query_eo_occurrence_id( $eo_occurrence_id, $civi_event_id ) {
+		return $this->get_eo_occurrence_id_by_civi_event_id( $civi_event_id );
+	}
+
+	/**
+	 * Callback for the CiviCRM Event IDs query filter.
+	 *
+	 * @since 0.8.9
+	 *
+	 * @param bool $civi_event_ids The empty query for the CiviCRM Event IDs.
+	 * @param int  $eo_event_id The ID of an Event Organiser Event.
+	 * @return array $civi_event_ids All CiviCRM Event IDs for the Post, keyed by Occurrence ID.
+	 */
+	public function query_civi_event_ids( $civi_event_ids, $eo_event_id ) {
+		return $this->get_civi_event_ids_by_eo_event_id( $eo_event_id );
+	}
+
+	/**
+	 * Callback for the CiviCRM Event ID query filter.
+	 *
+	 * @since 0.8.9
+	 *
+	 * @param bool $civi_event_id The empty query for the CiviCRM Event ID.
+	 * @param int  $eo_event_id The ID of an Event Organiser Event.
+	 * @param int  $eo_occurrence_id The ID of an Event Organiser Occurrence.
+	 * @return int|bool $civi_event_id The CiviCRM Event ID, or false otherwise.
+	 */
+	public function query_civi_event_id( $civi_event_id, $eo_event_id, $occurrence_id ) {
+		return $this->get_civi_event_id_by_eo_occurrence_id( $eo_event_id, $occurrence_id );
 	}
 
 	// -----------------------------------------------------------------------------------
