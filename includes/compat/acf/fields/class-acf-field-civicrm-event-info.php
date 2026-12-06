@@ -343,8 +343,13 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 	 */
 	public function render_field( $field ) {
 
-		// Show as paragraph in edit mode.
-		echo '<p>' . wp_kses_post( nl2br( $field['value'] ) ) . '</p>';
+		// Don't echo if value is empty.
+		if ( empty( $field['value'] ) ) {
+			return;
+		}
+
+		// Echo in edit mode.
+		echo $field['value']; // phpcs:ignore
 
 		/*
 		// Forces ACF to create the 'field_name' and '_field_name' rows in wp_postmeta upon saving.
@@ -499,18 +504,18 @@ class CEO_ACF_Custom_CiviCRM_Event_Info_Field extends acf_field {
 			$values   = $this->cwps->acf->civicrm->custom_field->values_get_by_event_id( $event_id, $custom_field_ids );
 
 			// Default to "Open".
-			$value = __( 'Open', 'civicrm-event-organiser' );
+			$value = esc_html__( 'Open', 'civicrm-event-organiser' );
 
 			// Build "Status" text.
 			$status_value = $values[ $status_field_id ] ?? '';
 			if ( ! empty( $status_value ) ) {
-				$value = $status_value;
+				$value = esc_html( $status_value );
 			}
 
 			// Build "Cancelled" text.
 			$cancelled_value = $values[ $cancelled_field_id ] ?? 0;
 			if ( ! empty( $cancelled_value ) ) {
-				$value = __( 'Cancelled', 'civicrm-event-organiser' );
+				$value = esc_html__( 'Cancelled', 'civicrm-event-organiser' );
 			}
 
 		}
